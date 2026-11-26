@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eternal AI – AI Song Video Script, Lyrics &amp; Image Prompt Generator</title>
+<meta name="description" content="Eternal AI turns your song idea into lyrics, a scene-by-scene music video script, image prompts and an audio prompt. Free and easy to use.">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#7c3aed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Eternal AI">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="canonical" href="https://YOURDOMAIN.com/">
+<meta property="og:title" content="Eternal AI – Song Video Script Generator">
+<meta property="og:description" content="Lyrics, music video script, image prompts and audio prompt from one idea.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://YOURDOMAIN.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#faf8f5;--card:#fff;--ink:#1c1b1f;--mute:#6b6670;--line:#e6e1da;--acc:#7c3aed;--acc-ink:#fff;--soft:#f1ebfd;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141218;--card:#1d1a22;--ink:#f1eef5;--mute:#a49eae;--line:#2d2934;--acc:#a78bfa;--acc-ink:#17102b;--soft:#26203a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141218;--card:#1d1a22;--ink:#f1eef5;--mute:#a49eae;--line:#2d2934;--acc:#a78bfa;--acc-ink:#17102b;--soft:#26203a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.8rem;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+label{display:block;font-size:.85rem;color:var(--mute);margin:12px 0 4px}
+textarea,input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:84px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+button.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:600;padding:12px 20px;margin-top:16px;width:100%}
+button:disabled{opacity:.6;cursor:wait}
+.sm{padding:5px 10px;font-size:.82rem}
+.scene{border-left:4px solid var(--acc)}
+.tag{display:inline-block;background:var(--soft);color:var(--acc);border-radius:99px;padding:2px 10px;font-size:.78rem;font-weight:600;margin-right:6px}
+.box{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:.92rem;white-space:pre-wrap}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+h2{font-size:1.15rem;margin:0 0 8px}
+h3{font-size:.95rem;margin:12px 0 2px}
+.lyr{white-space:pre-wrap}
+.err{color:#c0392b}
+.note{font-size:.82rem;color:var(--mute)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>🎬 Eternal AI</h1>
+<p class="sub">Describe your song idea and get lyrics, a scene-by-scene video script, ready-to-paste image prompts and a music prompt for audio.</p>
+
+<div class="card">
+  <label for="idea">Song idea or story</label>
+  <textarea id="idea" placeholder="e.g. A lonely robot falls in love with the moon and sends it songs every night"></textarea>
+  <div class="row">
+    <div><label for="genre">Genre</label>
+      <select id="genre"><option>Pop</option><option>Hip-hop</option><option>Lo-fi</option><option>Rock</option><option>Bollywood</option><option>EDM</option><option>Acoustic folk</option><option>Cinematic orchestral</option></select></div>
+    <div><label for="mood">Mood</label>
+      <select id="mood"><option>Uplifting</option><option>Romantic</option><option>Sad</option><option>Energetic</option><option>Dreamy</option><option>Dark</option><option>Funny</option></select></div>
+    <div><label for="lang">Lyrics language</label>
+      <select id="lang"><option>English</option><option>Hindi</option><option>Marathi</option><option>Hinglish</option><option>Spanish</option></select></div>
+    <div><label for="style">Visual style</label>
+      <select id="style"><option>Cinematic realistic</option><option>Anime</option><option>3D Pixar-like</option><option>Watercolor</option><option>Neon cyberpunk</option><option>Vintage film</option></select></div>
+    <div><label for="scenes">Scenes</label>
+      <select id="scenes"><option>4</option><option selected>6</option><option>8</option><option>10</option></select></div>
+  </div>
+  <button class="pri" id="go">Generate song video plan</button>
+  <p class="note" id="status"></p>
+</div>
+
+<div id="out" class="hide"></div>
+<div class="card hide" id="installCard">
+  <h2>📲 Get the app</h2>
+  <p class="note" id="installTxt">Install Eternal AI on your phone for one-tap access.</p>
+  <button class="sm" id="installBtn">Install app</button>
+</div>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  var plan = null, sample = null;
+  var status = $('status'), go = $('go'), out = $('out');
+
+  sample = true;
+
+  if('serviceWorker' in navigator && location.protocol !== 'file:'){
+    navigator.serviceWorker.register('/sw.js').catch(function(){});
+  }
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred = e; $('installCard').classList.remove('hide');
+  });
+  $('installBtn').onclick = function(){
+    if(!deferred) return;
+    deferred.prompt(); deferred.userChoice.then(function(){ deferred = null; $('installCard').classList.add('hide'); });
+  };
+  window.addEventListener('appinstalled', function(){ $('installCard').classList.add('hide'); });
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text != null) n.textContent = text;
+    return n;
+  }
+  function copy(text, btn){
+    var done = function(){ var o = btn.textContent; btn.textContent = 'Copied ✓'; setTimeout(function(){btn.textContent = o}, 1400); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+      try{document.execCommand('copy'); done();}catch(e){} document.body.removeChild(t);
+    }
+  }
+  function copyBtn(getText){
+    var b = el('button','sm','Copy');
+    b.onclick = function(){ copy(getText(), b); };
+    return b;
+  }
+  function block(title, text){
+    var wrap = el('div');
+    wrap.appendChild(el('h3', null, title));
+    wrap.appendChild(el('div','box',text));
+    var bar = el('div','bar'); bar.appendChild(copyBtn(function(){return text})); wrap.appendChild(bar);
+    return wrap;
+  }
+
+  function speak(text, lang){
+    if(!('speechSynthesis' in window)) return false;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    var map = {English:'en-US',Hindi:'hi-IN',Marathi:'mr-IN',Hinglish:'hi-IN',Spanish:'es-ES'};
+    u.lang = map[lang] || 'en-US'; u.rate = 0.92;
+    speechSynthesis.speak(u); return true;
+  }
+
+  function render(p){
+    out.textContent = ''; out.classList.remove('hide');
+
+    var head = el('div','card');
+    head.appendChild(el('h2', null, p.title || 'Untitled song'));
+    head.appendChild(el('p', null, p.logline || ''));
+    var bar = el('div','bar');
+    var play = el('button','sm','🔊 Hear lyrics (browser voice)');
+    play.onclick = function(){ if(!speak(p.lyrics || '', $('lang').value)) play.textContent = 'Voice not supported here'; };
+    var stop = el('button','sm','⏹ Stop'); stop.onclick = function(){ if('speechSynthesis' in window) speechSynthesis.cancel(); };
+    var dl = el('button','sm','⬇ Download plan');
+    dl.onclick = download;
+    bar.appendChild(play); bar.appendChild(stop); bar.appendChild(dl);
+    head.appendChild(bar);
+    head.appendChild(el('p','note','The browser voice is only a rough preview. For a real sung track, paste the music prompt and lyrics into an AI music tool such as Suno.'));
+    out.appendChild(head);
+
+    var lc = el('div','card');
+    lc.appendChild(el('h2', null, '🎤 Lyrics'));
+    lc.appendChild(el('div','box lyr', p.lyrics || ''));
+    var lb = el('div','bar'); lb.appendChild(copyBtn(function(){return p.lyrics || ''})); lc.appendChild(lb);
+    out.appendChild(lc);
+
+    var ac = el('div','card');
+    ac.appendChild(el('h2', null, '🎧 Audio prompt'));
+    ac.appendChild(el('p','note','Paste into a music generator along with the lyrics above.'));
+    ac.appendChild(block('Style / music prompt', p.music_prompt || ''));
+    out.appendChild(ac);
+
+    (p.scenes || []).forEach(function(s, i){
+      var c = el('div','card scene');
+      c.appendChild(el('h2', null, 'Scene ' + (i + 1) + (s.title ? ': ' + s.title : '')));
+      var tags = el('div');
+      if(s.section) tags.appendChild(el('span','tag', s.section));
+      if(s.duration) tags.appendChild(el('span','tag', s.duration));
+      c.appendChild(tags);
+      if(s.lyric_lines) c.appendChild(block('Lyric lines in this scene', s.lyric_lines));
+      c.appendChild(block('What happens (script)', (s.action || '') + (s.camera ? '\n\nCamera: ' + s.camera : '')));
+      c.appendChild(block('Image prompt', s.image_prompt || ''));
+      if(s.video_prompt) c.appendChild(block('Animation prompt (for image-to-video tools)', s.video_prompt));
+      out.appendChild(c);
+    });
+
+    var tip = el('div','card');
+    tip.appendChild(el('h2', null, 'How to finish it'));
+    tip.appendChild(el('p', null, '1. Make the song from the audio prompt and lyrics.  2. Generate one image per scene from the image prompts.  3. Animate them (optional) and edit everything to the song in a video editor such as CapCut.'));
+    out.appendChild(tip);
+  }
+
+  function download(){
+    if(!plan) return;
+    var t = '# ' + plan.title + '\n' + (plan.logline || '') + '\n\n## Lyrics\n' + plan.lyrics + '\n\n## Music prompt\n' + plan.music_prompt + '\n';
+    (plan.scenes || []).forEach(function(s, i){
+      t += '\n## Scene ' + (i + 1) + ': ' + (s.title || '') + '\n' + (s.section || '') + ' ' + (s.duration || '') + '\nLyrics: ' + (s.lyric_lines || '') + '\nAction: ' + (s.action || '') + '\nCamera: ' + (s.camera || '') + '\nImage prompt: ' + (s.image_prompt || '') + '\nAnimation prompt: ' + (s.video_prompt || '') + '\n';
+    });
+    var blob = new Blob([t], {type:'text/markdown'});
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(blob); link.download = 'song-video-plan.md';
+    document.body.appendChild(link); link.click(); document.body.removeChild(link);
+    setTimeout(function(){URL.revokeObjectURL(link.href)}, 1000);
+  }
+
+  go.onclick = function(){
+    var idea = $('idea').value.trim();
+    if(!idea){ status.textContent = 'Please describe your song idea first.'; return; }
+    if(!sample) return;
+    go.disabled = true; status.className = 'note'; status.textContent = 'Writing your song and video plan…';
+    var body = {idea:idea, genre:$('genre').value, mood:$('mood').value, lang:$('lang').value, style:$('style').value, scenes:$('scenes').value};
+    fetch('/api/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)})
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw j; return j; }); })
+      .then(function(p){ plan = p; render(p); status.textContent = ''; out.scrollIntoView({behavior:'smooth'}); })
+      .catch(function(e){
+        status.className = 'note err';
+        status.textContent = (e && e.error) ? e.error : 'Something went wrong. Please try again.';
+      })
+      .then(function(){ go.disabled = false; });
+  };
+})();
+</script>
+</body>
+</html>
